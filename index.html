@@ -1,0 +1,523 @@
+<!doctype html>
+<!-- The lab and its projects over the cave (src/cave.js), one view at a time. English and German text sit side by side; html[lang] selects one. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ein Lab.</title>
+    <meta name="description" content="Ein Lab. builds auditable AI for medicine and other specialized fields, from brain MRI analysis to document extraction. Built to support experts, not replace them. Cologne, Germany." />
+    <meta property="og:description" content="Ein Lab. builds auditable AI for medicine and other specialized fields, from brain MRI analysis to document extraction. Built to support experts, not replace them. Cologne, Germany." />
+    <link rel="canonical" href="https://einlab.de/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://einlab.de/" />
+    <meta property="og:title" content="Ein Lab." />
+    <meta property="og:site_name" content="Ein Lab." />
+    <!-- for search engines and AI agents: the lab and its projects as structured data (build/agents.ts) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Ein Lab.",
+        "legalName": "Walger Intelligent Engineering UG (haftungsbeschränkt)",
+        "url": "https://einlab.de/",
+        "logo": "https://einlab.de/apple-touch-icon.png",
+        "image": "https://einlab.de/share.jpg",
+        "description": "Ein Lab. builds auditable AI for medicine and other specialized fields, from brain MRI analysis to document extraction. Built to support experts, not replace them. Cologne, Germany.",
+        "email": "hello@einlab.de",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Ehrenstr. 81",
+          "postalCode": "50672",
+          "addressLocality": "Köln",
+          "addressCountry": "DE"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Lennart Walger",
+          "sameAs": [
+            "https://www.linkedin.com/in/lennartwalger"
+          ]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Projects",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Eine Pipeline",
+                "description": "Fully automatic from raw brain MRI to finished analysis. Our journey started in clinical research: complicated questions meet complicated technology. Eine Pipeline is modular and delivers structured data and reproducible results. So the focus stays on the research question, not on the technical hurdles."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ein Befund",
+                "description": "Where model predictions meet clinical practice. Eine Pipeline can produce all sorts of predictions. But do they matter to clinicians? Here we study whether they change radiological decisions, and how they best fit into everyday workflows.",
+                "url": "https://lesions.org"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ein Konsil",
+                "description": "Answers antibiotic therapy questions from clinical guidelines, rigorously and auditably. Ein Befund is based on imaging. Infectious disease management requires understanding all sorts of information communicated via natural language. Here we develop AI that helps bring it together into one comprehensive support system."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ein Dokument",
+                "description": "Extracts not just the text, but the underlying logic of complex documents. Ein Konsil exposed a basic problem: AI is only as good as what it extracts from documents. In specialized fields such as medicine, extraction has to be accurate and auditable so AI can be trusted."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ein Schritt",
+                "description": "Teaches stress management and mental wellbeing in audio courses, one small step at a time. Ein Befund and Ein Konsil are built for experts. This is the first project for everyone else. Here, user experience and communication matter as much as auditability and scientific accuracy."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Viele Workflows",
+                "description": "Custom AI for highly specialized applications. Built with your own data, workflows and privacy in mind. Medicine sets the highest bar for AI, but other fields need that rigor too. AI should fit the work, not the other way round. We are always looking for challenges that off-the-shelf tools can't handle."
+              }
+            }
+          ]
+        }
+      }
+    </script>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Ein Lab. for AI agents" />
+    <!-- the link preview (WhatsApp, Signal, LinkedIn, ...): made by build/share.mjs; the address must be absolute -->
+    <meta property="og:image" content="https://einlab.de/share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ein Lab. Research meets Engineering" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- early: the font of the text, and the cave data, which would else start only after the script has loaded -->
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/cave.bin" as="fetch" crossorigin />
+    <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin-wght-normal.woff2)format("woff2");font-weight:100 900}@font-face{font-family:Geist Mono;src:url(/fonts/geist-mono-latin-wght-normal.woff2)format("woff2");font-weight:100 900}:root{--ink:#ece8e2;--muted:#ece8e29e;--faint:#ece8e285;--sans:"Geist", system-ui, sans-serif;--mono:"Geist Mono", ui-monospace, monospace;--edge:clamp(1.5rem, 5vw, 4.5rem)}html,body{height:100%;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;background:#000;margin:0;overflow:hidden}html{overscroll-behavior:none}canvas{width:100vw;height:100vh;display:block;position:fixed;inset:0}main,.line,.menu{animation:1.2s both appear}html.font-wait :is(main,.line,.menu){opacity:0;animation:none}@keyframes appear{0%{opacity:0}}canvas,.poster{transition:opacity 1.6s}html:not(.live) canvas,html.live .poster{opacity:0}.poster{background:#000 url(/cave-poster.webp) 50%/auto 100vh no-repeat;position:fixed;inset:0}@media (orientation:portrait){.poster{background-position-x:calc(-40vh + -1*clamp(0px,128vh - 50vw,160vh - 100vw))}}#hud{color:#fff8;pointer-events:none;font:11px ui-monospace,monospace;position:fixed;bottom:8px;left:8px}.page{padding:var(--edge);touch-action:pinch-zoom;text-shadow:0 0 14px #000000bf,0 0 2px #0009;grid-template-rows:1fr auto;display:grid;position:absolute;inset:0;overflow:clip}a{color:inherit;text-decoration:none}a:focus-visible{outline:1px solid var(--muted);outline-offset:.4rem}html[lang=en] .t>[lang=de],html[lang=de] .t>[lang=en]{display:none}.vh{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}main{--slot:auto;--away:62vw;--later:translateX(var(--away));--earlier:translateX(-5rem);--axis:x;--label:6.6rem;grid-template-rows:var(--slot) auto;align-self:end;margin:0 clamp(0rem,7vw,8rem);padding-bottom:clamp(2.5rem,13vh,8rem);display:grid}.slot{grid-area:1/1;align-self:end;padding-bottom:.7rem;display:grid}header,.projects,.projects>li{grid-area:1/1}header,.projects>li{align-self:start}.projects{margin:0;padding:0;list-style:none;display:grid}:is(header,.projects>li){visibility:hidden;opacity:0;transform:var(--later);transition:transform 1.9s cubic-bezier(.45,0,.25,1),opacity .5s 1.3s,visibility 0s 1.9s}:is(header,.projects>li)[data-before]{transform:var(--earlier);transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity .8s,visibility 0s 1.2s}:is(header,.projects>li)[data-shown]{visibility:visible;opacity:1;transition:transform 2s cubic-bezier(.4,0,.1,1),opacity .6s .1s,visibility;transform:none}html[data-dir=back] :is(header,.projects>li)[data-shown]{transition:transform 1.3s cubic-bezier(.3,0,.2,1) .7s,opacity .9s .8s,visibility}html.run-back[data-dir][data-stop] :is(header,.projects>li){transition:none}.mark{white-space:nowrap;letter-spacing:.08em;text-transform:uppercase;margin:0 0 0 calc(.06084rem - .078em);font-size:clamp(3rem,6.4vw,7rem);font-weight:300;line-height:1.1}.disc{letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 0;font-size:.78rem;font-weight:500}.projects .item{gap:.3rem;display:grid}.title{flex-wrap:wrap;align-items:baseline;gap:.55rem;margin-left:calc(.07176rem - .078em);font-size:clamp(2.3rem,3.9vw,3.4rem);font-weight:300;line-height:1.1;transition:color .4s;display:flex}.title .ein{color:var(--muted)}.lead,.says{max-width:30rem;line-height:1.5}.lead{color:var(--ink);margin-top:.5rem;font-size:1.05rem;font-style:italic}.says{color:var(--muted);margin-top:.3rem;font-size:.92rem}.more,.steps{letter-spacing:.24em;color:var(--ink);grid-area:2/1;justify-self:start;font-size:.78rem;font-weight:500}.more{text-transform:uppercase;text-shadow:inherit;cursor:pointer;background:0 0;border:0;align-items:center;margin:0;padding:.7rem 0;font-family:inherit;display:inline-flex}.more:focus-visible{outline:1px solid var(--muted);outline-offset:.4rem}.more .t{width:var(--label);text-align:left;white-space:nowrap;flex:none}.more svg{width:.8rem;height:.8rem;margin-left:.8rem;animation:2.4s ease-in-out infinite nudge;rotate:-90deg}@keyframes nudge{50%{transform:translateY(.3rem)}}.steps{align-items:center;display:flex}.steps button{color:inherit;cursor:pointer;background:0 0;border:0;transition:color .4s}.steps button:focus-visible{outline:1px solid var(--muted)}.steps svg{width:.8rem;height:.8rem;display:block}.steps .back{padding:.7rem .6rem .7rem 0}.steps .back svg{rotate:90deg}.steps .count{width:calc(var(--label) - 1.4rem);font-family:var(--mono);flex:none}.steps .on{padding:.7rem .8rem}.steps .on svg{rotate:-90deg}.steps .act{letter-spacing:.04em;white-space:nowrap;color:var(--ink);align-items:center;margin-left:2.2rem;padding:.7rem 0;transition:color .4s,opacity 1.8s cubic-bezier(.45,0,.2,1) .9s,translate 2s cubic-bezier(.3,0,.1,1) .9s;display:inline-flex}@starting-style{.steps .act{opacity:0;translate:.8rem}}.steps .act[hidden]{display:none}.steps .act:hover,.steps .act:focus-visible{color:var(--muted)}.steps .act svg{margin-left:.6rem;rotate:-90deg}html[data-stop="0"] .steps,html:not([data-stop="0"]) .more{visibility:hidden}.line{letter-spacing:.04em;color:var(--faint);flex-wrap:wrap;align-items:center;row-gap:.2rem;margin-left:clamp(0rem,7vw,8rem);font-size:.78rem;display:flex}.line .sep{background:#ece8e238;width:1px;height:.9em;margin:0 1rem}.line a{color:var(--muted);transition:color .4s}.line .mail,.line a:hover{color:var(--ink)}.line .quiet{color:var(--faint)}.lang{margin-left:-.4rem;display:flex}.lang button{font:inherit;letter-spacing:.1em;color:var(--faint);text-shadow:inherit;cursor:pointer;background:0 0;border:0;padding:.4rem;transition:color .4s}.lang button:hover,.lang button[aria-pressed=true]{color:var(--ink)}.lang button:focus-visible{outline:1px solid var(--muted)}@media (width<=1099px){main{--away:4rem;--later:translateX(var(--away))}:is(header,.projects>li):not([data-shown]){transition:transform .9s,opacity .7s,visibility 0s .9s}}.menu{display:none}@media (width<=820px){main{--later:translateY(45vh);--earlier:translateY(-45vh);--axis:y;padding-bottom:calc(8vh + env(safe-area-inset-bottom));text-align:center;grid-row:1/-1;margin:0}header,.projects>li{align-self:end}.slot{padding-top:30vh;padding-bottom:1.6rem;-webkit-mask-image:linear-gradient(#0000,#000 30vh calc(100% - 1.6rem),#0000);mask-image:linear-gradient(#0000,#000 30vh calc(100% - 1.6rem),#0000);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}:is(header,.projects>li):not([data-shown]){transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity .9s ease-in,visibility 0s 1.1s}:is(header,.projects>li)[data-shown],html[data-dir] :is(header,.projects>li)[data-shown]{transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity .7s ease-out .15s,visibility}.mark{margin-left:0;padding-left:.08em}.disc{padding-left:.24em}.title{justify-content:center;margin-left:0}.lead,.says{margin-inline:auto}.more,.steps{justify-self:center}.more{flex-direction:column;row-gap:.7rem}.more .t{text-align:center;width:auto;padding-left:.24em}.more svg{margin-left:0;rotate:0deg}@keyframes nudge{50%{transform:translateY(.3rem)}}.more,.steps{align-self:end}.steps{grid-template-areas:"act""back""count""on";justify-items:center;display:grid}.steps .act{grid-area:act;margin:0 0 1.2rem;padding-left:.04em}.steps .act[hidden]{visibility:hidden;opacity:0;transition:none;display:inline-flex;translate:0 .6rem}.steps .back{grid-area:back;padding:.7rem 1.2rem .5rem}.steps .count{grid-area:count;width:auto;padding-left:.24em}.steps .on{grid-area:on;padding:.5rem 1.2rem .7rem}.steps .back svg{rotate:180deg}.steps .on svg{rotate:0deg}header,.projects>li{padding-inline:.75rem}.lead{margin-top:.9rem}.says{text-align:justify;text-align-last:center;-webkit-hyphens:auto;hyphens:auto;margin-top:.7rem;line-height:1.65}.menu{top:calc(var(--edge) - .75rem + env(safe-area-inset-top));right:calc(var(--edge) - .75rem);z-index:5;width:2.75rem;height:2.75rem;color:var(--ink);cursor:pointer;background:0 0;border:0;padding:.75rem;display:block;position:fixed}.menu:focus-visible{outline:1px solid var(--muted)}.menu i{background:currentColor;height:1px;margin:.4rem 0;transition:transform .4s;display:block}html.menu-open .menu i:first-of-type{transform:translateY(.225rem)rotate(45deg)}html.menu-open .menu i:last-of-type{transform:translateY(-.225rem)rotate(-45deg)}.line{top:calc(var(--edge) + 3rem + env(safe-area-inset-top));right:var(--edge);z-index:4;text-shadow:0 0 12px #000000e6,0 0 3px #000c;opacity:0;visibility:hidden;flex-flow:column;align-items:flex-end;row-gap:.9rem;margin:0;font-size:.95rem;transition:opacity .3s,translate .3s,visibility 0s .3s;position:fixed;translate:0 -.4rem}html.menu-open .line{opacity:1;visibility:visible;transition:opacity .3s,translate .3s;translate:0}.line .sep,.line .wide{display:none}.lang{margin:0 -.4rem 0 0}.line .legal{font-size:.78rem}.line .legal:first-of-type{margin-top:.5rem}}@media (width>=1100px){canvas{z-index:1;pointer-events:none}main{--slot:calc(73vh - var(--edge));align-self:start;padding-bottom:0}:is(header,.projects>li){max-width:calc(44vw - var(--edge) - clamp(0rem, 7vw, 8rem))}.more,.steps,.line{z-index:2;position:relative}#hud{z-index:3}}@media (prefers-reduced-motion:reduce){.more svg,main,.line,.menu{animation:none}.poster,canvas,main,.line{transition:none}.steps .act{transition:color .4s}}</style>
+    <script>
+      // the number of the view that shows, 0 = the lab
+      document.documentElement.dataset.stop = "0";
+      // the text waits for its font, at most FONT_WAIT_MS: with the fallback first, it changed size when Geist came
+      {
+        const FONT_WAIT_MS = 3000;
+        const root = document.documentElement;
+        const show = () => root.classList.remove("font-wait");
+        root.classList.add("font-wait");
+        Promise.race([document.fonts.load("1em Geist"), new Promise((done) => setTimeout(done, FONT_WAIT_MS))]).then(show, show);
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-DzMPocK3.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  </head>
+  <body>
+    <div class="poster" aria-hidden="true"></div>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="down" viewBox="0 0 10 10">
+        <path d="M5 1v8M1.5 5.5 5 9l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1" />
+      </symbol>
+    </svg>
+    <div class="page">
+      <main>
+        <div class="slot">
+        <header data-shown>
+          <h1 class="mark" lang="de">Ein Lab.</h1>
+          <p class="disc">Research meets Engineering</p>
+        </header>
+        <ul class="projects" id="projects">
+          <li>
+            <span class="item">
+              <span class="title" lang="de"><span><span class="ein">Eine</span> Pipeline.</span></span>
+              <span class="lead t"><span lang="en">Fully automatic from raw brain MRI to finished analysis.</span><span lang="de">Vollautomatisch vom Hirnscan zur fertigen Analyse.</span></span>
+              <span class="says t"><span lang="en">Our journey started in clinical research: complicated questions meet complicated technology. <em>Eine Pipeline</em> is modular and delivers structured data and reproducible results. So the focus stays on the research question, not on the technical hurdles.</span><span lang="de">Entstanden aus der klinischen Forschung: Komplizierte Fragen treffen auf komplizierte Technik. <em>Eine Pipeline</em> ist modular und liefert strukturierte Daten und reproduzierbare Ergebnisse. Damit liegt der Fokus auf der Forschungsfrage, nicht auf den technischen Hürden.</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="item">
+              <span class="title" lang="de"><span><span class="ein">Ein</span> Befund.</span></span>
+              <span class="lead t"><span lang="en">Where model predictions meet clinical practice.</span><span lang="de">Wo Modellvorhersagen auf die klinische Praxis treffen.</span></span>
+              <span class="says t"><span lang="en"><em>Eine Pipeline</em> can produce all sorts of predictions. But do they matter to clinicians? Here we study whether they change radiological decisions, and how they best fit into everyday workflows.</span><span lang="de"><em>Eine Pipeline</em> kann alle möglichen Vorhersagen liefern. Aber zählen sie in der klinischen Praxis? Hier untersuchen wir, ob sie radiologische Entscheidungen verändern und wie sie am besten in den Arbeitsalltag passen.</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="item">
+              <span class="title" lang="de"><span><span class="ein">Ein</span> Konsil.</span></span>
+              <span class="lead t"><span lang="en">Answers antibiotic therapy questions from clinical guidelines, rigorously and auditably.</span><span lang="de">Beantwortet Fragen zur Antibiotikatherapie aus klinischen Leitlinien, gründlich und nachvollziehbar.</span></span>
+              <span class="says t"><span lang="en"><em>Ein Befund</em> is based on imaging. Infectious disease management requires understanding all sorts of information communicated via natural language. Here we develop AI that helps bring it together into one comprehensive support system.</span><span lang="de"><em>Ein Befund</em> beruht auf Bildgebung. Infektiologie verlangt, ganz unterschiedliche Informationen zu verstehen, die in natürlicher Sprache vorliegen. Hier entwickeln wir KI, die hilft, sie in einem umfassenden Unterstützungssystem zusammenzuführen.</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="item">
+              <span class="title" lang="de"><span><span class="ein">Ein</span> Dokument.</span></span>
+              <span class="lead t"><span lang="en">Extracts not just the text, but the underlying logic of complex documents.</span><span lang="de">Extrahiert nicht nur den Text, sondern die zugrunde liegende Logik komplexer Dokumente.</span></span>
+              <span class="says t"><span lang="en"><em>Ein Konsil</em> exposed a basic problem: AI is only as good as what it extracts from documents. In specialized fields such as medicine, extraction has to be accurate and auditable so AI can be trusted.</span><span lang="de"><em>Ein Konsil</em> hat ein Grundproblem offengelegt: KI ist nur so gut wie das, was sie aus Dokumenten extrahiert. In spezialisierten Fachgebieten wie der Medizin muss die Extraktion genau und nachvollziehbar sein, damit man der KI vertrauen kann.</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="item">
+              <span class="title" lang="de"><span><span class="ein">Ein</span> Schritt.</span></span>
+              <span class="lead t"><span lang="en">Teaches stress management and mental wellbeing in audio courses, one small step at a time.</span><span lang="de">Vermittelt Stressbewältigung und psychisches Wohlbefinden in Audiokursen, Schritt für Schritt.</span></span>
+              <span class="says t"><span lang="en"><em>Ein Befund</em> and <em>Ein Konsil</em> are built for experts. This is the first project for everyone else. Here, user experience and communication matter as much as auditability and scientific accuracy.</span><span lang="de"><em>Ein Befund</em> und <em>Ein Konsil</em> sind für Fachleute gebaut. Dies ist das erste Projekt für alle anderen. Hier zählen Nutzererlebnis und Kommunikation genauso wie Nachvollziehbarkeit und wissenschaftliche Genauigkeit.</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="item">
+              <span class="title" lang="de"><span><span class="ein">Viele</span> Workflows.</span></span>
+              <span class="lead t"><span lang="en">Custom AI for highly specialized applications. Built with your own data, workflows and privacy in mind.</span><span lang="de">Maßgeschneiderte KI für hochspezialisierte Anwendungen. Gebaut rund um eigene Daten, Abläufe und Datenschutz.</span></span>
+              <span class="says t"><span lang="en">Medicine sets the highest bar for AI, but other fields need that rigor too. AI should fit the work, not the other way round. We are always looking for challenges that off-the-shelf tools can't handle.</span><span lang="de">Die Medizin legt die Messlatte für KI am höchsten, aber auch andere Felder brauchen diese Sorgfalt. KI soll sich der Arbeit anpassen, nicht umgekehrt. Wir suchen immer nach Herausforderungen, an denen herkömmliche Tools scheitern.</span></span>
+            </span>
+          </li>
+        </ul>
+        </div>
+        <button class="more" type="button">
+          <span class="t"><span lang="en">Projects</span><span lang="de">Projekte</span></span>
+          <svg aria-hidden="true"><use href="#down" /></svg>
+        </button>
+        <!-- at a project: one view back, count, one view on, and the link of the project -->
+        <div class="steps">
+          <button class="back" type="button">
+            <span class="t vh"><span lang="en">Back</span><span lang="de">Zurück</span></span>
+            <svg aria-hidden="true"><use href="#down" /></svg>
+          </button>
+          <span class="count" aria-live="polite"></span>
+          <button class="on" type="button">
+            <span class="t vh"><span lang="en">Next</span><span lang="de">Weiter</span></span>
+            <svg aria-hidden="true"><use href="#down" /></svg>
+          </button>
+          <a class="act t" data-stop="1" href="mailto:hello@einlab.de?subject=Eine%20Pipeline" hidden><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span><svg aria-hidden="true"><use href="#down" /></svg></a>
+          <a class="act t" data-stop="2" href="https://lesions.org" target="_blank" rel="noopener" hidden><span lang="en">See for yourself</span><span lang="de">Selbst ansehen</span><span class="t vh"><span lang="en"> (opens lesions.org)</span><span lang="de"> (öffnet lesions.org)</span></span><svg aria-hidden="true"><use href="#down" /></svg></a>
+          <a class="act t" data-stop="3" href="mailto:hello@einlab.de?subject=Ein%20Konsil" hidden><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span><svg aria-hidden="true"><use href="#down" /></svg></a>
+          <a class="act t" data-stop="4" href="mailto:hello@einlab.de?subject=Ein%20Dokument" hidden><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span><svg aria-hidden="true"><use href="#down" /></svg></a>
+          <a class="act t" data-stop="5" href="mailto:hello@einlab.de?subject=Ein%20Schritt" hidden><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span><svg aria-hidden="true"><use href="#down" /></svg></a>
+          <a class="act t" data-stop="6" href="mailto:hello@einlab.de?subject=Viele%20Workflows" hidden><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span><svg aria-hidden="true"><use href="#down" /></svg></a>
+        </div>
+      </main>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="line">
+        <span class="t vh"><span lang="en">Menu</span><span lang="de">Menü</span></span>
+        <i></i><i></i>
+      </button>
+      <footer class="line" id="line">
+        <nav class="lang" aria-label="Language / Sprache">
+          <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button type="button" lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+        </nav>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="t mail" href="mailto:hello@einlab.de"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="wide" href="https://www.linkedin.com/in/lennartwalger" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="wide" href="https://lesions.org" target="_blank" rel="noopener">lesions.org</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="t legal" href="/impressum.html"><span lang="en">Legal notice</span><span lang="de">Impressum</span></a>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="t legal" href="/datenschutz.html"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="t wide"><span lang="en">Ein Lab. is a brand of Walger Intelligent Engineering UG (haftungsbeschränkt)</span><span lang="de">Ein Lab. ist eine Marke der Walger Intelligent Engineering UG (haftungsbeschränkt)</span></span>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="wide quiet" href="/llms.txt">llms.txt</a>
+      </footer>
+    </div>
+    <div id="hud"></div>
+    <!--
+      The page itself: language, pager, menu. A classic script at the end, so that it runs as soon as the
+      HTML is read; the cave (a large module) comes later and does not hold the buttons back.
+    -->
+    <script>
+      (() => {
+        "use strict";
+        /** @typedef {"en" | "de"} Lang */
+
+        /** The language of the page: German if `?lang=de` asks for it, else English. @returns {Lang} */
+        function pickLang(search) {
+          return new URLSearchParams(search).get("lang") === "de" ? "de" : "en";
+        }
+
+        /** Shows `lang` and marks its button as pressed. @param {Lang} lang */
+        function showLang(lang, buttons) {
+          document.documentElement.lang = lang;
+          for (const button of buttons) button.setAttribute("aria-pressed", String(button.lang === lang));
+          for (const link of document.querySelectorAll("a.legal")) link.search = lang === "de" ? "?lang=de" : "";
+        }
+
+        const buttons = [...document.querySelectorAll(".lang button")];
+        for (const button of buttons) button.addEventListener("click", () => showLang(button.lang, buttons));
+        showLang(pickLang(location.search), buttons);
+
+        /**
+         * The views (the lab, then the projects) show one at a time in the same slot.
+         * @typedef {object} Pager
+         * @property {HTMLElement[]} views the lab, then the projects
+         * @property {HTMLElement} count the text "02 / 05"
+         * @property {HTMLElement} more the "Projects" button of the lab
+         * @property {HTMLElement} back the button that goes one view back
+         * @property {HTMLElement} on the button that goes one view on
+         * @property {HTMLElement[]} links the project links next to the pager; data-stop names the view of each
+         * @property {number} index the number of the view that shows
+         * @property {WheelGesture} wheel the last wheel gesture
+         * @property {{x: number, y: number} | null} touch the point where the touch that runs began, if one runs
+         * @property {boolean} runBack true while the run back runs
+         */
+
+        /**
+         * A run of wheel events with no long pause between them. It makes at most one step.
+         * @typedef {object} WheelGesture
+         * @property {number} at time in ms of its last event
+         * @property {number} sum its scroll distance so far along the stronger axis, in px
+         * @property {boolean} stepped true if it has made its step
+         */
+
+        /** Milliseconds without a wheel event after which a wheel gesture is over. */
+        const WHEEL_END_MS = 150;
+        /** Scroll distance in px at which a wheel gesture makes its step. */
+        const WHEEL_STEP_PX = 20;
+        /** Height in px that stands for one line, for a wheel that reports lines. */
+        const WHEEL_LINE_PX = 40;
+        /** Distance in px from which a touch that moves is a swipe. */
+        const SWIPE_PX = 40;
+        /** Milliseconds over which measureSpeed reads a speed. */
+        const SPEED_PROBE_MS = 16;
+        /** Way to the left in rem of a view that left to the left; the CSS has the same number ([data-before]). */
+        const BEFORE_REM = 5;
+        /**
+         * A move that carries the speed of a view on (carriedMove): `start` = its speed at the start as a multiple
+         * of its mean speed; minMs and maxMs limit its time; below minSpeed (px per ms) no speed is carried on.
+         */
+        const CARRY = { start: 2.5, minMs: 450, maxMs: 1200, minSpeed: 0.05 };
+        /** The run back from the last view to the lab: one move with a soft start and a long end. */
+        const RUN_BACK = { duration: 2200, easing: "cubic-bezier(0.5, 0, 0.15, 1)" };
+        /** Free room between two views of the run back, as a share of the window width. */
+        const RUN_BACK_GAP = 0.08;
+        /** Steps per key; an infinite number goes to the first or the last view. */
+        const KEY_STEPS = {
+          ArrowRight: 1,
+          ArrowDown: 1,
+          PageDown: 1,
+          ArrowLeft: -1,
+          ArrowUp: -1,
+          PageUp: -1,
+          End: Infinity,
+          Home: -Infinity,
+          Escape: -Infinity,
+        };
+
+        /**
+         * Speed of `view` to the right in px per ms, read from its transform transition; 0 if none runs. To read
+         * it, this moves the clock of the transition on by SPEED_PROBE_MS and back again.
+         */
+        function measureSpeed(view) {
+          const move = view.getAnimations().find((animation) => animation.transitionProperty === "transform");
+          if (!move || move.playState !== "running") return 0;
+          const here = view.getBoundingClientRect().left;
+          move.currentTime += SPEED_PROBE_MS;
+          const there = view.getBoundingClientRect().left;
+          move.currentTime -= SPEED_PROBE_MS;
+          return (there - here) / SPEED_PROBE_MS;
+        }
+
+        /**
+         * The CSS transition for a view that leaves to the left while it still moves to the left: the move starts
+         * at about the speed that the view has, so that it does not brake. "" for a view that is slower than
+         * CARRY.minSpeed: the transition of the CSS is right for it.
+         */
+        function carriedMove(view) {
+          const speed = -measureSpeed(view);
+          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const way = view.getBoundingClientRect().left - view.parentElement.getBoundingClientRect().left + BEFORE_REM * rem;
+          if (speed < CARRY.minSpeed || way <= 0) return "";
+          const ms = Math.min(CARRY.maxMs, Math.max(CARRY.minMs, (CARRY.start * way) / speed));
+          const start = Math.min(CARRY.start, (speed * ms) / way);
+          return `transform ${ms}ms cubic-bezier(0.3, ${0.3 * start}, 0.3, 1), opacity ${0.67 * ms}ms ease, visibility 0s ${ms}ms`;
+        }
+
+        /** The axis of the way of the views: x (they wait left and right) or y (above and below, on a phone). */
+        function pagerAxis() {
+          const axis = getComputedStyle(document.documentElement.querySelector("main")).getPropertyValue("--axis").trim();
+          if (axis !== "x" && axis !== "y") throw new Error(`--axis is "${axis}", not x or y`);
+          return axis;
+        }
+
+        /** Shows view `index`: the views before it wait on the left (or above), the views after it on the right. */
+        function showView(pager, index) {
+          const root = document.documentElement;
+          const leaving = pager.views[pager.index];
+          const carried = index > pager.index ? carriedMove(leaving) : "";
+          for (const view of pager.views) view.style.transition = "";
+          leaving.style.transition = carried;
+          root.dataset.dir = index < pager.index ? "back" : "on";
+          root.dataset.stop = String(index);
+          pager.views.forEach((view, i) => {
+            view.toggleAttribute("data-shown", i === index);
+            view.toggleAttribute("data-before", i < index);
+          });
+          pager.count.textContent = `0${index} / 0${pager.views.length - 1}`;
+          for (const link of pager.links) link.hidden = link.dataset.stop !== String(index);
+          pager.index = index;
+        }
+
+        /**
+         * Keyframes of view `i` for the run back from view `from`. The views stand `gap` px apart, as on a strip
+         * with the lab on the left, and the strip moves to the right until the lab is in the slot. A project that
+         * did not show fades in at the start; every project fades out at the end.
+         */
+        function runBackKeyframes(i, from, gap, axis) {
+          const at = (index) => `translate${axis.toUpperCase()}(${(i - index) * gap}px)`;
+          const lab = i === 0;
+          return [
+            { offset: 0, transform: at(from), opacity: lab || i === from ? 1 : 0, visibility: "visible" },
+            { offset: 0.12, opacity: 1 },
+            { offset: 0.72, opacity: 1 },
+            { offset: 1, transform: at(0), opacity: lab ? 1 : 0, visibility: "visible" },
+          ];
+        }
+
+        /**
+         * The run back from the view that shows to the lab: all views rush by to the right (down, on a phone) as one strip.
+         * html.run-back turns the CSS moves off, so that the lab is in place below the animations when they end.
+         */
+        function runBack(pager) {
+          const root = document.documentElement;
+          const from = pager.index;
+          const axis = pagerAxis();
+          const gap =
+            axis === "x"
+              ? pager.views[0].offsetWidth + RUN_BACK_GAP * innerWidth
+              : Math.max(...pager.views.map((view) => view.offsetHeight)) + RUN_BACK_GAP * innerHeight;
+          root.classList.add("run-back");
+          showView(pager, 0);
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.remove("run-back");
+            return;
+          }
+          pager.runBack = true;
+          const runs = pager.views.map((view, i) => view.animate(runBackKeyframes(i, from, gap, axis), RUN_BACK));
+          runs[0].addEventListener("finish", () => {
+            pager.runBack = false;
+            root.classList.remove("run-back");
+          });
+        }
+
+        /**
+         * Goes `steps` views on, or back if `steps` is below 0; the first and the last view are the limits.
+         * One step on from the last view starts the run back to the lab. A step during the run back changes nothing.
+         */
+        function step(pager, steps) {
+          if (pager.runBack) return;
+          const last = pager.views.length - 1;
+          if (steps === 1 && pager.index === last) {
+            runBack(pager);
+            return;
+          }
+          const index = Math.min(last, Math.max(0, pager.index + steps));
+          if (index !== pager.index) showView(pager, index);
+        }
+
+        /** Scroll distance of a wheel event along its stronger axis, in px; down and right are above 0. */
+        function wheelDistance(event) {
+          const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+          return event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? delta : delta * WHEEL_LINE_PX;
+        }
+
+        /** A wheel gesture makes one step when it is WHEEL_STEP_PX long. A pinch (ctrl) is left to the browser. */
+        function onPagerWheel(pager, event) {
+          if (event.ctrlKey) return;
+          event.preventDefault(); // the page has nothing to scroll; the aim is that a sideways swipe is no history swipe
+          if (event.timeStamp - pager.wheel.at > WHEEL_END_MS) pager.wheel = { at: 0, sum: 0, stepped: false };
+          pager.wheel.at = event.timeStamp;
+          pager.wheel.sum += wheelDistance(event);
+          if (pager.wheel.stepped || Math.abs(pager.wheel.sum) < WHEEL_STEP_PX) return;
+          pager.wheel.stepped = true;
+          step(pager, Math.sign(pager.wheel.sum));
+        }
+
+        /** Keeps the start of a touch with one finger. */
+        function onPagerTouchStart(pager, event) {
+          const [first] = event.touches;
+          pager.touch = event.touches.length === 1 ? { x: first.clientX, y: first.clientY } : null;
+        }
+
+        /** A touch that moved SWIPE_PX or more is a swipe: to the left or up goes on, to the right or down goes back. */
+        function onPagerTouchEnd(pager, event) {
+          const start = pager.touch;
+          pager.touch = null;
+          if (!start) return;
+          const [end] = event.changedTouches;
+          const dx = start.x - end.clientX;
+          const dy = start.y - end.clientY;
+          const distance = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+          if (Math.abs(distance) >= SWIPE_PX) step(pager, Math.sign(distance));
+        }
+
+        function onPagerKey(pager, event) {
+          // while the menu is open, the keys are for the menu (Escape closes it)
+          if (event.altKey || event.ctrlKey || event.metaKey || document.documentElement.classList.contains("menu-open")) return;
+          const steps = KEY_STEPS[event.key];
+          if (steps !== undefined) step(pager, steps);
+        }
+
+        /** The "Projects" button hides when its click shows the first project: the focus goes to the on button. */
+        function onPagerMore(pager) {
+          step(pager, 1);
+          pager.on.focus({ preventScroll: true });
+        }
+
+        /** @param {Pager} pager */
+        function setUpPager(pager) {
+          pager.more.addEventListener("click", () => onPagerMore(pager));
+          pager.on.addEventListener("click", () => step(pager, 1));
+          pager.back.addEventListener("click", () => step(pager, -1));
+          addEventListener("wheel", (event) => onPagerWheel(pager, event), { passive: false });
+          addEventListener("touchstart", (event) => onPagerTouchStart(pager, event), { passive: true });
+          addEventListener("touchend", (event) => onPagerTouchEnd(pager, event));
+          addEventListener("keydown", (event) => onPagerKey(pager, event));
+          showView(pager, 0);
+        }
+
+        setUpPager({
+          views: [document.querySelector("main header"), ...document.querySelectorAll("#projects > li")],
+          count: document.querySelector(".steps .count"),
+          more: document.querySelector(".more"),
+          back: document.querySelector(".steps .back"),
+          on: document.querySelector(".steps .on"),
+          links: [...document.querySelectorAll(".steps .act")],
+          index: 0,
+          wheel: { at: 0, sum: 0, stepped: false },
+          touch: null,
+          runBack: false,
+        });
+
+        /** Opens or closes the menu of a phone (the line at the bottom behind the menu button). */
+        function setMenu(button, open) {
+          document.documentElement.classList.toggle("menu-open", open);
+          button.setAttribute("aria-expanded", String(open));
+        }
+
+        const menuButton = document.querySelector("button.menu");
+        const menu = document.querySelector("#line");
+        menuButton.addEventListener("click", () => setMenu(menuButton, menuButton.getAttribute("aria-expanded") !== "true"));
+        // a tap anywhere but on the menu and its button closes it (a swipe there still goes on to the pager), as
+        // does Escape (after the pager, which ignores keys while the menu is open)
+        addEventListener("pointerdown", (event) => {
+          if (!menuButton.contains(event.target) && !menu.contains(event.target)) setMenu(menuButton, false);
+        });
+        addEventListener("keydown", (event) => {
+          if (event.key === "Escape") setMenu(menuButton, false);
+        });
+      })();
+    </script>
+  </body>
+</html>
