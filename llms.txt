@@ -1,0 +1,114 @@
+# Ein Lab.
+
+> Ein Lab. builds auditable AI for medicine and other specialized fields, from brain MRI analysis to document extraction. Built to support experts, not replace them. Cologne, Germany.
+
+Ein Lab. is a brand of Walger Intelligent Engineering UG (haftungsbeschränkt), Ehrenstr. 81, 50672 Köln, Germany. Contact: [hello@einlab.de](mailto:hello@einlab.de).
+Founder: [Lennart Walger](https://www.linkedin.com/in/lennartwalger).
+
+## Projects
+
+### Eine Pipeline.
+
+*Fully automatic from raw brain MRI to finished analysis.*
+
+Our journey started in clinical research: complicated questions meet complicated technology. *Eine Pipeline* is modular and delivers structured data and reproducible results. So the focus stays on the research question, not on the technical hurdles.
+
+Contact: [hello@einlab.de](mailto:hello@einlab.de?subject=Eine%20Pipeline)
+
+### Ein Befund.
+
+*Where model predictions meet clinical practice.*
+
+*Eine Pipeline* can produce all sorts of predictions. But do they matter to clinicians? Here we study whether they change radiological decisions, and how they best fit into everyday workflows.
+
+Website: [lesions.org](https://lesions.org)
+
+### Ein Konsil.
+
+*Answers antibiotic therapy questions from clinical guidelines, rigorously and auditably.*
+
+*Ein Befund* is based on imaging. Infectious disease management requires understanding all sorts of information communicated via natural language. Here we develop AI that helps bring it together into one comprehensive support system.
+
+Contact: [hello@einlab.de](mailto:hello@einlab.de?subject=Ein%20Konsil)
+
+### Ein Dokument.
+
+*Extracts not just the text, but the underlying logic of complex documents.*
+
+*Ein Konsil* exposed a basic problem: AI is only as good as what it extracts from documents. In specialized fields such as medicine, extraction has to be accurate and auditable so AI can be trusted.
+
+Contact: [hello@einlab.de](mailto:hello@einlab.de?subject=Ein%20Dokument)
+
+### Ein Schritt.
+
+*Teaches stress management and mental wellbeing in audio courses, one small step at a time.*
+
+*Ein Befund* and *Ein Konsil* are built for experts. This is the first project for everyone else. Here, user experience and communication matter as much as auditability and scientific accuracy.
+
+Contact: [hello@einlab.de](mailto:hello@einlab.de?subject=Ein%20Schritt)
+
+### Viele Workflows.
+
+*Custom AI for highly specialized applications. Built with your own data, workflows and privacy in mind.*
+
+Medicine sets the highest bar for AI, but other fields need that rigor too. AI should fit the work, not the other way round. We are always looking for challenges that off-the-shelf tools can't handle.
+
+Contact: [hello@einlab.de](mailto:hello@einlab.de?subject=Viele%20Workflows)
+
+## Deutsch
+
+> Ein Lab. entwickelt nachvollziehbare KI für die Medizin und andere Fachgebiete, von der Hirn-MRT-Analyse bis zur Dokumentenextraktion. Gebaut, um Fachleute zu unterstützen, nicht zu ersetzen. Köln.
+
+### Eine Pipeline.
+
+*Vollautomatisch vom Hirnscan zur fertigen Analyse.*
+
+Entstanden aus der klinischen Forschung: Komplizierte Fragen treffen auf komplizierte Technik. *Eine Pipeline* ist modular und liefert strukturierte Daten und reproduzierbare Ergebnisse. Damit liegt der Fokus auf der Forschungsfrage, nicht auf den technischen Hürden.
+
+Kontakt: [hello@einlab.de](mailto:hello@einlab.de?subject=Eine%20Pipeline)
+
+### Ein Befund.
+
+*Wo Modellvorhersagen auf die klinische Praxis treffen.*
+
+*Eine Pipeline* kann alle möglichen Vorhersagen liefern. Aber zählen sie in der klinischen Praxis? Hier untersuchen wir, ob sie radiologische Entscheidungen verändern und wie sie am besten in den Arbeitsalltag passen.
+
+Webseite: [lesions.org](https://lesions.org)
+
+### Ein Konsil.
+
+*Beantwortet Fragen zur Antibiotikatherapie aus klinischen Leitlinien, gründlich und nachvollziehbar.*
+
+*Ein Befund* beruht auf Bildgebung. Infektiologie verlangt, ganz unterschiedliche Informationen zu verstehen, die in natürlicher Sprache vorliegen. Hier entwickeln wir KI, die hilft, sie in einem umfassenden Unterstützungssystem zusammenzuführen.
+
+Kontakt: [hello@einlab.de](mailto:hello@einlab.de?subject=Ein%20Konsil)
+
+### Ein Dokument.
+
+*Extrahiert nicht nur den Text, sondern die zugrunde liegende Logik komplexer Dokumente.*
+
+*Ein Konsil* hat ein Grundproblem offengelegt: KI ist nur so gut wie das, was sie aus Dokumenten extrahiert. In spezialisierten Fachgebieten wie der Medizin muss die Extraktion genau und nachvollziehbar sein, damit man der KI vertrauen kann.
+
+Kontakt: [hello@einlab.de](mailto:hello@einlab.de?subject=Ein%20Dokument)
+
+### Ein Schritt.
+
+*Vermittelt Stressbewältigung und psychisches Wohlbefinden in Audiokursen, Schritt für Schritt.*
+
+*Ein Befund* und *Ein Konsil* sind für Fachleute gebaut. Dies ist das erste Projekt für alle anderen. Hier zählen Nutzererlebnis und Kommunikation genauso wie Nachvollziehbarkeit und wissenschaftliche Genauigkeit.
+
+Kontakt: [hello@einlab.de](mailto:hello@einlab.de?subject=Ein%20Schritt)
+
+### Viele Workflows.
+
+*Maßgeschneiderte KI für hochspezialisierte Anwendungen. Gebaut rund um eigene Daten, Abläufe und Datenschutz.*
+
+Die Medizin legt die Messlatte für KI am höchsten, aber auch andere Felder brauchen diese Sorgfalt. KI soll sich der Arbeit anpassen, nicht umgekehrt. Wir suchen immer nach Herausforderungen, an denen herkömmliche Tools scheitern.
+
+Kontakt: [hello@einlab.de](mailto:hello@einlab.de?subject=Viele%20Workflows)
+
+## Pages
+
+- [Ein Lab.](https://einlab.de/): the lab and its projects, in English and German
+- [Legal notice / Impressum](https://einlab.de/impressum.html)
+- [Privacy / Datenschutz](https://einlab.de/datenschutz.html)
